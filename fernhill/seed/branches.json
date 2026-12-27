@@ -1,0 +1,32 @@
+{
+  "branches": [
+    {
+      "id": "BR-NORTH",
+      "name": "Fernhill North (fictional)"
+    },
+    {
+      "id": "BR-SOUTH",
+      "name": "Fernhill South (fictional)"
+    }
+  ],
+  "format": "fernhill.seed/1",
+  "rules": {
+    "overdue_escalation_days": 7,
+    "reminder_idempotency": "one per loan per day"
+  },
+  "synthetic": true,
+  "tools": [
+    {
+      "branch": "BR-NORTH",
+      "copies": 2,
+      "id": "T-0001",
+      "name": "Cordless drill (synthetic)"
+    },
+    {
+      "branch": "BR-SOUTH",
+      "copies": 1,
+      "id": "T-0002",
+      "name": "Garden ladder (synthetic)"
+    }
+  ]
+}
