@@ -1,0 +1,26 @@
+name: ci
+on: { pull_request: {}, push: { branches: [main] } }
+permissions: { contents: read }
+jobs:
+  fernhill-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - name: Synthetic-only and no-secret checks
+        run: |
+          set -e
+          pattern='(BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_''pat_|xox[bp]-|AKIA[0-9A-Z]{16})'
+          if git grep -q -I -E "$pattern"; then
+            echo "Secret-like text found"
+            exit 1
+          else
+            rc=$?
+            [ "$rc" -eq 1 ] || exit "$rc"
+          fi
+          if [ -d fernhill ]; then
+            test -f fernhill/README.md
+            grep -qi "fictional" fernhill/README.md
+          fi
+          echo "fernhill-checks passed"
